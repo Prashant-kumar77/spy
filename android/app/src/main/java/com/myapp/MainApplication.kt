@@ -9,6 +9,8 @@ import com.facebook.react.ReactNativeHost
 import com.facebook.react.ReactPackage
 import com.facebook.react.defaults.DefaultReactHost.getDefaultReactHost
 import com.facebook.react.defaults.DefaultReactNativeHost
+import com.livekit.reactnative.LiveKitReactNative;
+import com.livekit.reactnative.audio.AudioType;
 
 class MainApplication : Application(), ReactApplication {
 
@@ -33,6 +35,12 @@ class MainApplication : Application(), ReactApplication {
 
   override fun onCreate() {
     super.onCreate()
+    
+    // Place this above any other RN related initialization
+    // When the AudioType is omitted, it'll default to CommunicationAudioType.
+    // Use AudioType.MediaAudioType if user is only consuming audio, and not publishing
+    LiveKitReactNative.setup(this, AudioType.CommunicationAudioType())
+    
     loadReactNative(this)
   }
 }
